@@ -110,7 +110,7 @@ class TLAToBeat(edgeIn: TLEdge, bundle: TLBundleParameters, nameSuffix: Option[S
 }
 
 class TLAFromBeat(bundle: TLBundleParameters, nameSuffix: Option[String])(implicit p: Parameters) extends TLChannelFromBeat(new TLBundleA(bundle), nameSuffix)(p) {
-  protocol.bits.dm := false.B
+ // protocol.bits.dm := false.B
   when (io.beat.bits.head) { io.protocol.bits.mask := ~(0.U(io.protocol.bits.mask.getWidth.W)) }
 }
 
